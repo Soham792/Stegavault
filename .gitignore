@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.venv/
+venv/
+.pytest_cache/
+.codex_pytest_cache/
+.codex_pytest_tmp/
+.codex_test_tmp/
+.codex_test_tmp_probe/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Logs and scratch outputs
+*.log
+*_err.txt
+*_fail.txt
+*_fails.txt
+*_trace.txt
+pytest-cache-files-*/
+
+# Docs builds
+docs/_build/
+
+# Rust
+target/
+stegavault_rust/target/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# OS / editor
+.DS_Store
+Thumbs.db

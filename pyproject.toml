@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stegavault"
+version = "0.1.0"
+description = "Research-grade steganography toolkit: embed, detect, analyse."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Manglam Jaiswal" }]
+requires-python = ">=3.11"
+keywords = ["steganography", "steganalysis", "forensics", "cryptography", "security"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Security :: Cryptography",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+]
+
+dependencies = [
+    # Image / signal processing
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "Pillow>=10.3",
+    "PyWavelets>=1.6",
+    "opencv-python-headless>=4.9",
+    # Cryptography
+    "pycryptodome>=3.20",
+    "argon2-cffi>=23.1",
+    # CLI
+    "click>=8.1",
+    "rich>=13.7",
+    # TUI
+    "textual>=0.55",
+    # AI / HTTP
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+reporting = [
+    "reportlab>=4.1",
+    "jinja2>=3.1",
+]
+dev = [
+    "pytest>=8.1",
+    "pytest-cov>=5.0",
+    "hypothesis>=6.100",
+    "ruff>=0.4",
+    "mypy>=1.9",
+    "pre-commit>=3.7",
+]
+rust = ["maturin>=1.5"]  # for PyO3 extensions
+
+[project.scripts]
+stegavault = "stegavault.cli.main:cli"
+stegavault-tui = "stegavault.tui.app:run_tui"
+stegavault-api = "stegavault.api.server:run_server"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["stegavault*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short --cov=stegavault --cov-report=term-missing"
+cache_dir = ".codex_pytest_cache"
+markers = [
+    "slow: marks tests as slow (deselect with '-m not slow')",
+    "integration: marks integration tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "W", "I", "N", "UP", "ANN", "S", "B", "A", "C4", "RET"]
+ignore = ["ANN101", "ANN102", "S101"]  # allow assert in tests
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true

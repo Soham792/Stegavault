@@ -1,0 +1,39 @@
+[package]
+name    = "stegavault_rust"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance Rust extensions for StegaVault via PyO3"
+authors = ["Manglam Jaiswal"]
+license = "MIT"
+
+[lib]
+name = "stegavault_rust"
+crate-type = ["cdylib"]   # Required for PyO3 dynamic library
+
+[dependencies]
+# PyO3: Rust ↔ Python bindings
+pyo3 = { version = "0.21", features = ["extension-module"] }
+numpy = { version = "0.21" }   # zero-copy ndarray bridge
+
+# Numerical computing
+ndarray          = { version = "0.15", features = ["rayon"] }
+
+# Parallelism
+rayon = "1.9"
+
+# Fast FFT for DCT computation
+rustfft = "6.2"
+
+[profile.release]
+opt-level     = 3
+lto           = true      # Link-time optimisation
+codegen-units = 1         # Maximum optimisation
+panic         = "abort"   # Smaller binary, faster
+strip         = true      # Strip debug symbols
+
+[profile.dev]
+opt-level = 1             # Faster dev builds
+
+[features]
+default = []
+simd = []   # Enable SIMD acceleration where available
